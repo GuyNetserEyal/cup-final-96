@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#040625">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Pick Hapoel Jerusalem or Maccabi Tel Aviv in a 3-on-3 Israeli State Cup showdown. Play to 21 or take the final 25.3 seconds.">
+<title>Cup Final ’96 · 3 on 3</title>
+<link rel="icon" href="ball.svg">
+<link rel="preload" as="font" type="font/woff2" href="anton.woff2" crossorigin>
+<link rel="preload" as="image" href="gordon-kattash.webp">
+<link rel="stylesheet" href="game.css?v=levels1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 8H7L13 3V21L7 16H3Z" fill="currentColor" stroke="none"/><path d="M16 8Q20 12 16 16 M19 4Q26 12 19 20"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 8H7L13 3V21L7 16H3Z" fill="currentColor" stroke="none"/><path d="M16 9L22 15 M22 9L16 15"/></symbol>
+<symbol id="how" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14 M12 17V17.4"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2H14M12 2V5M18 8L20 6M12 10V14L15 15"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 7H20L16 3 M21 17H4L8 21"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 4V20M17 4V20"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3H18V8C18 18 6 18 6 8ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V20M7 21H17"/></symbol>
+</defs></svg>
+<main id="app">
+<div id="cover"><div class="art"></div><div class="crt"></div></div>
+<section id="home" class="page">
+ <header class="utility">
+  <div class="brand"><img src="ball.svg" alt="">3 ON 3</div>
+  <div class="tools"><button class="square audio" aria-label="Mute sound"><svg><use href="#volume"/></svg></button><button class="square help" aria-label="How to play"><svg><use href="#how"/></svg></button></div>
+ </header>
+ <div class="menu">
+  <div class="emblem" role="img" aria-label="Israeli State Cup Final '96">
+    <div class="smallcap"><span>★</span> ISRAELI STATE <span>★</span></div>
+    <div class="logotype"><div class="title" data-copy="CUP FINAL">CUP FINAL</div><div class="yr"><b></b><div class="title" data-copy="’96">’96</div><b></b></div></div>
+  </div>
+  <div class="choose">
+   <div class="rule">CHOOSE YOUR TEAM</div>
+   <div class="versus"><button class="team red" data-team="0" aria-pressed="true" aria-label="Hapoel Jerusalem"><span class="jersey"></span><span class="teamtext">HAPOEL<small>JERUSALEM</small></span><i>✓</i></button>
+   <span class="vs">VS</span>
+   <button class="team yellow" data-team="1" aria-pressed="false" aria-label="Maccabi Tel Aviv"><span class="jersey"></span><span class="teamtext">MACCABI<small>TEL AVIV</small></span><i>✓</i></button></div>
+  </div>
+  <div class="difficulty" role="group" aria-label="Difficulty">
+   <button data-level="easy" aria-pressed="false"><i aria-hidden="true"><b></b></i><span>Easy</span></button>
+   <button data-level="normal" aria-pressed="true"><i aria-hidden="true"><b></b></i><span>Normal</span></button>
+   <button data-level="hard" aria-pressed="false"><i aria-hidden="true"><b></b></i><span>Hard</span></button>
+  </div>
+  <div class="actions"><button id="play" class="primary"><strong>PLAY TO 21</strong></button>
+  <button id="last" class="secondary"><svg><use href="#timer"/></svg>FINAL SECONDS<span>25.3s</span></button></div>
+ </div>
+ <footer>YAD ELIYAHU <span>✦</span> APRIL 18, 1996</footer>
+</section>
+<section id="lineup" class="page shade" hidden></section>
+<section id="match" class="page" hidden>
+ <canvas id="court" aria-label="3D half court"></canvas>
+ <div class="score">
+   <div id="leftscore" class="points"><span>HAPOEL</span><b id="s0">0</b></div>
+   <div id="clock"><small>SHOT</small><b id="time">18</b></div>
+   <div id="rightscore" class="points"><b id="s1">0</b><span>MACCABI</span></div>
+ </div>
+ <button id="bench" class="square" aria-label="Substitutions"><svg><use href="#swap"/></svg></button>
+ <button id="pausebtn" class="square" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+ <div class="controls">
+  <div id="pad"><div id="stick"><div id="nub"></div></div></div>
+  <div class="ctlBtns"><button id="turbo" class="ctrl">TURBO</button><button id="pass" class="ctrl">PASS</button><button id="shoot" class="ctrl">SHOOT</button></div>
+ </div>
+ <div id="focus"><span class="portrait"></span><div><b>GORDON</b><span class="energy"><i></i></span></div></div>
+ <div id="message" role="status"></div>
+ <div id="startprompt" hidden></div>
+</section>
+<section id="dialog" class="page shade" hidden></section>
+</main>
+<script type="module" src="main.js?v=levels1"></script>
+</body></html>
